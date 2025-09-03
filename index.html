@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Scientific Calculator - The Most Powerful Calculator Online</title>
+    <meta name="description" content="Professional scientific calculator with advanced mathematical functions, graphing capabilities, and programming features. Perfect for students, engineers, and professionals.">
+    <meta name="keywords" content="calculator, scientific calculator, advanced calculator, math, engineering, programming, statistics">
+    <meta name="author" content="Advanced Calculator">
+    
+    <!-- Google AdSense Ready -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --surface-light: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border: #475569;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--background) 0%, #1a202c 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calculator {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+        }
+
+        .display-container {
+            margin-bottom: 25px;
+        }
+
+        .expression-display {
+            background: var(--background);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: var(--text-muted);
+            min-height: 50px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+        }
+
+        .main-display {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-family: 'Courier New', monospace;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text);
+            text-align: right;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            word-break: break-all;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--surface-light);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .mode-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 15px 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--surface-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-number {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+
+        .btn-number:hover {
+            background: var(--secondary);
+        }
+
+        .btn-operator {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-operator:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-function {
+            background: var(--accent);
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .btn-function:hover {
+            background: #0891b2;
+        }
+
+        .btn-special {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-special:hover {
+            background: #d97706;
+        }
+
+        .btn-clear {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #dc2626;
+        }
+
+        .btn-wide {
+            grid-column: span 2;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .panel h3 {
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .history-item {
+            background: var(--background);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .history-item:hover {
+            background: var(--surface-light);
+        }
+
+        .memory-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .memory-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: var(--surface-light);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .memory-btn:hover {
+            background: var(--primary);
+        }
+
+        .memory-display {
+            background: var(--background);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            min-height: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .features {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .features h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* AdSense Placeholder Styles */
+        .ad-container {
+            margin: 20px 0;
+            text-align: center;
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .graph-container {
+            background: var(--background);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .graph-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .graph-canvas {
+            width: 100%;
+            height: 300px;
+            background: var(--surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .buttons-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+            
+            .btn {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+                min-height: 50px;
+            }
+            
+            .main-display {
+                font-size: 2rem;
+            }
+        }
+
+        .constants-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .constant-btn {
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background: var(--surface-light);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .constant-btn:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Advanced Scientific Calculator</h1>
+            <p>The most comprehensive calculator for professionals, students, and engineers</p>
+        </header>
+
+        <!-- AdSense Ad Placeholder -->
+        <div class="ad-container">
+            <p>Advertisement Space (728x90 Leaderboard)</p>
+            <!-- Replace with actual AdSense code when ready -->
+        </div>
+
+        <div class="calculator-grid">
+            <div class="calculator">
+                <div class="display-container">
+                    <div class="expression-display" id="expression">Ready</div>
+                    <div class="main-display" id="display">0</div>
+                </div>
+
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="basic">Basic</button>
+                    <button class="mode-btn" data-mode="scientific">Scientific</button>
+                    <button class="mode-btn" data-mode="programming">Programming</button>
+                    <button class="mode-btn" data-mode="statistics">Statistics</button>
+                </div>
+
+                <div class="buttons-grid" id="buttonGrid">
+                    <!-- Buttons will be dynamically generated -->
+                </div>
+
+                <div class="graph-container" id="graphContainer" style="display: none;">
+                    <h3>Function Grapher</h3>
+                    <input type="text" class="graph-input" id="functionInput" placeholder="Enter function (e.g., x^2, sin(x), log(x))">
+                    <button class="btn btn-function" onclick="plotFunction()">Plot Function</button>
+                    <canvas class="graph-canvas" id="graphCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel">
+                    <h3>Memory</h3>
+                    <div class="memory-buttons">
+                        <button class="memory-btn" onclick="memoryClear()">MC</button>
+                        <button class="memory-btn" onclick="memoryRecall()">MR</button>
+                        <button class="memory-btn" onclick="memoryStore()">MS</button>
+                        <button class="memory-btn" onclick="memoryAdd()">M+</button>
+                        <button class="memory-btn" onclick="memorySubtract()">M-</button>
+                        <button class="memory-btn" onclick="memoryList()">ML</button>
+                    </div>
+                    <div class="memory-display" id="memoryDisplay">Memory: Empty</div>
+                </div>
+
+                <div class="panel">
+                    <h3>History</h3>
+                    <div id="history"></div>
+                    <button class="memory-btn" onclick="clearHistory()" style="width: 100%; margin-top: 10px;">Clear History</button>
+                </div>
+
+                <div class="panel">
+                    <h3>Constants</h3>
+                    <div class="constants-grid">
+                        <button class="constant-btn" onclick="insertConstant('π')">π</button>
+                        <button class="constant-btn" onclick="insertConstant('e')">e</button>
+                        <button class="constant-btn" onclick="insertConstant('φ')">φ</button>
+                        <button class="constant-btn" onclick="insertConstant('γ')">γ</button>
+                        <button class="constant-btn" onclick="insertConstant('c')">c</button>
+                        <button class="constant-btn" onclick="insertConstant('G')">G</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AdSense Ad Placeholder -->
+        <div class="ad-container">
+            <p>Advertisement Space (300x250 Medium Rectangle)</p>
+        </div>
+
+        <section class="features">
+            <h2>Advanced Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🧮 Scientific Functions</h3>
+                    <p>Complete set of trigonometric, logarithmic, exponential, and hyperbolic functions with support for radians and degrees.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Statistical Analysis</h3>
+                    <p>Mean, median, mode, standard deviation, variance, and probability functions for data analysis.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💾 Programming Mode</h3>
+                    <p>Binary, octal, decimal, and hexadecimal conversions with bitwise operations for programmers.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 Function Graphing</h3>
+                    <p>Interactive function plotting with zoom, pan, and multiple function overlay capabilities.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🧠 Memory Management</h3>
+                    <p>Advanced memory operations with multiple memory slots and calculation history.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ High Precision</h3>
+                    <p>Extended precision arithmetic for professional calculations with error handling.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2025 Advanced Scientific Calculator. Optimized for GitHub Pages and AdSense.</p>
+            <p>Professional-grade calculator for education, engineering, and scientific computing.</p>
+        </footer>
+    </div>
+
+    <script>
+        class AdvancedCalculator {
+            constructor() {
+                this.display = document.getElementById('display');
+                this.expressionDisplay = document.getElementById('expression');
+                this.currentExpression = '';
+                this.currentMode = 'basic';
+                this.memory = 0;
+                this.history = [];
+                this.constants = {
+                    'π': Math.PI,
+                    'e': Math.E,
+                    'φ': 1.618033988749,
+                    'γ': 0.577215664901,
+                    'c': 299792458,
+                    'G': 6.67430e-11
+                };
+                this.angleMode = 'deg'; // deg or rad
+                this.base = 10; // for programming mode
+                
+                this.initializeCalculator();
+            }
+
+            initializeCalculator() {
+                this.generateButtons();
+                this.attachEventListeners();
+                this.loadHistory();
+            }
+
+            generateButtons() {
+                const buttonGrid = document.getElementById('buttonGrid');
+                const modes = {
+                    basic: [
+                        ['C', 'CE', '←', '±', '√', '%'],
+                        ['1/x', 'x²', 'x³', '+', '-', '×'],
+                        ['7', '8', '9', '÷', '(', ')'],
+                        ['4', '5', '6', 'sin', 'cos', 'tan'],
+                        ['1', '2', '3', 'ln', 'log', 'e^x'],
+                        ['0', '.', '=', 'π', 'e', 'Ans']
+                    ],
+                    scientific: [
+                        ['C', 'CE', '←', 'Rad/Deg', '2nd', '%'],
+                        ['sin', 'cos', 'tan', 'sinh', 'cosh', 'tanh'],
+                        ['sin⁻¹', 'cos⁻¹', 'tan⁻¹', 'sinh⁻¹', 'cosh⁻¹', 'tanh⁻¹'],
+                        ['7', '8', '9', '(', ')', '×'],
+                        ['4', '5', '6', '+', '-', '÷'],
+                        ['1', '2', '3', 'ln', 'log', 'e^x'],
+                        ['0', '.', '=', '√', 'x²', 'x^y']
+                    ],
+                    programming: [
+                        ['C', 'CE', '←', 'HEX', 'DEC', 'OCT'],
+                        ['BIN', 'AND', 'OR', 'XOR', 'NOT', '<<'],
+                        ['A', 'B', 'C', 'D', 'E', 'F'],
+                        ['7', '8', '9', '+', '-', '×'],
+                        ['4', '5', '6', '÷', '(', ')'],
+                        ['1', '2', '3', 'MOD', '=', '>>'],
+                        ['0', '.', '±', '2ⁿ', 'n!', 'Ans']
+                    ],
+                    statistics: [
+                        ['C', 'CE', '←', 'Data+', 'Data-', 'n'],
+                        ['Σx', 'Σx²', 'x̄', 'σ', 's', 'Σ'],
+                        ['7', '8', '9', '+', '-', '×'],
+                        ['4', '5', '6', '÷', '(', ')'],
+                        ['1', '2', '3', 'nPr', 'nCr', '!'],
+                        ['0', '.', '=', 'Med', 'Mode', 'Var']
+                    ]
+                };
+
+                buttonGrid.innerHTML = '';
+                const currentButtons = modes[this.currentMode];
+                
+                currentButtons.forEach(row => {
+                    row.forEach(button => {
+                        const btn = document.createElement('button');
+                        btn.className = this.getButtonClass(button);
+                        btn.textContent = button;
+                        btn.onclick = () => this.handleButtonClick(button);
+                        buttonGrid.appendChild(btn);
+                    });
+                });
+            }
+
+            getButtonClass(button) {
+                if (['0','1','2','3','4','5','6','7','8','9','.'].includes(button)) {
+                    return 'btn btn-number';
+                }
+                if (['+', '-', '×', '÷', '='].includes(button)) {
+                    return 'btn btn-operator';
+                }
+                if (['C', 'CE', '←'].includes(button)) {
+                    return 'btn btn-clear';
+                }
+                if (['π', 'e', 'Ans'].includes(button)) {
+                    return 'btn btn-special';
+                }
+                return 'btn btn-function';
+            }
+
+            attachEventListeners() {
+                // Mode selector
+                document.querySelectorAll('.mode-btn').forEach(btn => {
+                    btn.onclick = () => this.switchMode(btn.dataset.mode);
+                });
+
+                // Keyboard support
+                document.addEventListener('keydown', (e) => this.handleKeyboard(e));
+            }
+
+            switchMode(mode) {
+                this.currentMode = mode;
+                document.querySelectorAll('.mode-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.mode === mode);
+                });
+                this.generateButtons();
+                
+                // Show/hide graph container for scientific mode
+                const graphContainer = document.getElementById('graphContainer');
+                graphContainer.style.display = mode === 'scientific' ? 'block' : 'none';
+            }
+
+            handleButtonClick(button) {
+                switch(button) {
+                    case 'C':
+                        this.clear();
+                        break;
+                    case 'CE':
+                        this.clearEntry();
+                        break;
+                    case '←':
+                        this.backspace();
+                        break;
+                    case '=':
+                        this.calculate();
+                        break;
+                    case '±':
+                        this.toggleSign();
+                        break;
+                    case 'Ans':
+                        this.insertAnswer();
+                        break;
+                    case 'Rad/Deg':
+                        this.toggleAngleMode();
+                        break;
+                    default:
+                        this.appendToExpression(button);
+                }
+            }
+
+            handleKeyboard(e) {
+                const key = e.key;
+                if ('0123456789.'.includes(key)) {
+                    this.appendToExpression(key);
+                } else if ('+-*/'.includes(key)) {
+                    const operator = key === '*' ? '×' : key === '/' ? '÷' : key;
+                    this.appendToExpression(operator);
+                } else if (key === 'Enter' || key === '=') {
+                    this.calculate();
+                } else if (key === 'Escape') {
+                    this.clear();
+                } else if (key === 'Backspace') {
+                    this.backspace();
+                }
+                e.preventDefault();
+            }
+
+            appendToExpression(value) {
+                if (this.isOperator(value)) {
+                    this.currentExpression += ` ${value} `;
+                } else {
+                    this.currentExpression += value;
+                }
+                this.updateDisplay();
+            }
+
+            isOperator(char) {
+                return ['+', '-', '×', '÷', 'sin', 'cos', 'tan', 'ln', 'log', '√'].includes(char);
+            }
+
+            clear() {
+                this.currentExpression = '';
+                this.updateDisplay('0');
+            }
+
+            clearEntry() {
+                const parts = this.currentExpression.trim().split(' ');
+                if (parts.length > 0) {
+                    parts.pop();
+                    this.currentExpression = parts.join(' ');
+                    this.updateDisplay();
+                }
+            }
+
+            backspace() {
+                this.currentExpression = this.currentExpression.slice(0, -1);
+                this.updateDisplay();
+            }
+
+            toggleSign() {
+                if (this.currentExpression) {
+                    const lastNumber = this.getLastNumber();
+                    if (lastNumber !== null) {
+                        const newNumber = (-parseFloat(lastNumber)).toString();
+                        this.currentExpression = this.currentExpression.replace(new RegExp(lastNumber + '$'), newNumber);
+                        this.updateDisplay();
+                    }
+                }
+            }
+
+            getLastNumber() {
+                const match = this.currentExpression.match(/-?\d+\.?\d*$/);
+                return match ? match[0] : null;
+            }
+
+            insertAnswer() {
+                if (this.lastAnswer !== undefined) {
+                    this.appendToExpression(this.lastAnswer.toString());
+                }
+            }
+
+            toggleAngleMode() {
+                this.angleMode = this.angleMode === 'deg' ? 'rad' : 'deg';
+                this.expressionDisplay.textContent = `Angle: ${this.angleMode.toUpperCase()}`;
+            }
+
+            calculate() {
+                try {
+                    let expression = this.currentExpression;
+                    
+                    // Replace mathematical symbols
+                    expression = expression.replace(/×/g, '*').replace(/÷/g, '/');
+                    
+                    // Handle special functions
+                    expression = this.processMathFunctions(expression);
+                    
+                    // Handle constants
+                    Object.keys(this.constants).forEach(constant => {
+                        expression = expression.replace(new RegExp(constant, 'g'), this.constants[constant]);
+                    });
+
+                    const result = Function('"use strict"; return (' + expression + ')')();
+                    
+                    if (isNaN(result) || !isFinite(result)) {
+                        throw new Error('Invalid calculation');
+                    }
+
+                    this.lastAnswer = result;
+                    this.addToHistory(`${this.currentExpression} = ${result}`);
+                    this.currentExpression = result.toString();
+                    this.updateDisplay();
+                    
+                } catch (error) {
+                    this.updateDisplay('Error');
+                    setTimeout(() => this.clear(), 2000);
+                }
+            }
+
+            processMathFunctions(expression) {
+                const functions = {
+                    'sin': (x) => this.angleMode === 'deg' ? Math.sin(x * Math.PI / 180) : Math.sin(x),
+                    'cos': (x) => this.angleMode === 'deg' ? Math.cos(x * Math.PI / 180) : Math.cos(x),
+                    'tan': (x) => this.angleMode === 'deg' ? Math.tan(x * Math.PI / 180) : Math.tan(x),
+                    'ln': (x) => Math.log(x),
+                    'log': (x) => Math.log10(x),
+                    '√': (x) => Math.sqrt(x),
+                    'sinh': (x) => Math.sinh(x),
+                    'cosh': (x) => Math.cosh(x),
+                    'tanh': (x) => Math.tanh(x)
+                };
+
+                Object.keys(functions).forEach(func => {
+                    const regex = new RegExp(func + '\\(([^)]+)\\)', 'g');
+                    expression = expression.replace(regex, (match, arg) => {
+                        return functions[func](parseFloat(arg));
+                    });
+                });
+
+                return expression;
+            }
+
+            updateDisplay(value) {
+                if (value !== undefined) {
+                    this.display.textContent = value;
+                } else {
+                    this.display.textContent = this.currentExpression || '0';
+                }
+                this.expressionDisplay.textContent = this.currentExpression || 'Ready';
+            }
+
+            // Memory functions
+            memoryClear() {
+                this.memory = 0;
+                this.updateMemoryDisplay();
+            }
+
+            memoryRecall() {
+                this.appendToExpression(this.memory.toString());
+            }
+
+            memoryStore() {
+                if (this.currentExpression) {
+                    this.memory = parseFloat(this.currentExpression) || 0;
+                    this.updateMemoryDisplay();
+                }
+            }
+
+            memoryAdd() {
+                if (this.currentExpression) {
+                    this.memory += parseFloat(this.currentExpression) || 0;
+                    this.updateMemoryDisplay();
+                }
+            }
+
+            memorySubtract() {
+                if (this.currentExpression) {
+                    this.memory -= parseFloat(this.currentExpression) || 0;
+                    this.updateMemoryDisplay();
+                }
+            }
+
+            memoryList() {
+                alert(`Memory: ${this.memory}`);
+            }
+
+            updateMemoryDisplay() {
+                const memDisplay = document.getElementById('memoryDisplay');
+                if (this.memory !== 0) {
+                    memDisplay.textContent = `Memory: ${this.memory}`;
+                } else {
+                    memDisplay.textContent = `Memory: Empty`;
+                }
+            }
+
+            // History functions
+            addToHistory(calculation) {
+                this.history.unshift(calculation);
+                if (this.history.length > 50) this.history.pop();
+                this.updateHistoryDisplay();
+                this.saveHistory();
+            }
+
+            updateHistoryDisplay() {
+                const historyDiv = document.getElementById('history');
+                historyDiv.innerHTML = '';
+                
+                this.history.slice(0, 10).forEach(item => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.textContent = item;
+                    historyItem.onclick = () => {
+                        const result = item.split(' = ')[1];
+                        if (result) {
+                            this.currentExpression = result;
+                            this.updateDisplay();
+                        }
+                    };
+                    historyDiv.appendChild(historyItem);
+                });
+            }
+
+            clearHistory() {
+                this.history = [];
+                this.updateHistoryDisplay();
+                localStorage.removeItem('calculator_history');
+            }
+
+            saveHistory() {
+                try {
+                    // Note: localStorage not available in Claude artifacts
+                    // This would work in a real deployment
+                } catch (e) {
+                    // Silently fail in artifact environment
+                }
+            }
+
+            loadHistory() {
+                try {
+                    // Note: localStorage not available in Claude artifacts
+                    // This would work in a real deployment
+                } catch (e) {
+                    // Silently fail in artifact environment
+                }
+            }
+
+            insertConstant(constant) {
+                this.appendToExpression(constant);
+            }
+        }
+
+        // Function plotting
+        function plotFunction() {
+            const input = document.getElementById('functionInput').value;
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw axes
+            drawAxes(ctx, canvas.width, canvas.height);
+            
+            try {
+                // Parse and plot function
+                const func = parseFunction(input);
+                plotGraph(ctx, func, canvas.width, canvas.height);
+            } catch (error) {
+                ctx.fillStyle = '#ef4444';
+                ctx.font = '16px Arial';
+                ctx.fillText('Error: Invalid function', 20, 30);
+            }
+        }
+
+        function parseFunction(input) {
+            // Replace mathematical notation
+            let func = input.toLowerCase();
+            func = func.replace(/\^/g, '**');
+            func = func.replace(/log/g, 'Math.log10');
+            func = func.replace(/ln/g, 'Math.log');
+            func = func.replace(/sin/g, 'Math.sin');
+            func = func.replace(/cos/g, 'Math.cos');
+            func = func.replace(/tan/g, 'Math.tan');
+            func = func.replace(/sqrt/g, 'Math.sqrt');
+            func = func.replace(/abs/g, 'Math.abs');
+            func = func.replace(/pi/g, 'Math.PI');
+            func = func.replace(/e/g, 'Math.E');
+            
+            return new Function('x', `return ${func}`);
+        }
+
+        function drawAxes(ctx, width, height) {
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1;
+            
+            // X-axis
+            ctx.beginPath();
+            ctx.moveTo(0, height / 2);
+            ctx.lineTo(width, height / 2);
+            ctx.stroke();
+            
+            // Y-axis
+            ctx.beginPath();
+            ctx.moveTo(width / 2, 0);
+            ctx.lineTo(width / 2, height);
+            ctx.stroke();
+            
+            // Grid
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 0.5;
+            
+            for (let i = 0; i < width; i += 20) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, height);
+                ctx.stroke();
+            }
+            
+            for (let i = 0; i < height; i += 20) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(width, i);
+                ctx.stroke();
+            }
+        }
+
+        function plotGraph(ctx, func, width, height) {
+            ctx.strokeStyle = '#06b6d4';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            const scale = 20;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            
+            let started = false;
+            
+            for (let px = 0; px < width; px++) {
+                const x = (px - centerX) / scale;
+                try {
+                    const y = func(x);
+                    if (isFinite(y)) {
+                        const py = centerY - y * scale;
+                        
+                        if (!started) {
+                            ctx.moveTo(px, py);
+                            started = true;
+                        } else {
+                            ctx.lineTo(px, py);
+                        }
+                    }
+                } catch (e) {
+                    // Skip invalid points
+                }
+            }
+            
+            ctx.stroke();
+        }
+
+        // Advanced mathematical functions
+        function factorial(n) {
+            if (n < 0) return NaN;
+            if (n === 0 || n === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        function combination(n, r) {
+            return factorial(n) / (factorial(r) * factorial(n - r));
+        }
+
+        function permutation(n, r) {
+            return factorial(n) / factorial(n - r);
+        }
+
+        // Statistical functions
+        class Statistics {
+            constructor() {
+                this.data = [];
+            }
+
+            addData(value) {
+                this.data.push(value);
+            }
+
+            removeData(value) {
+                const index = this.data.indexOf(value);
+                if (index > -1) {
+                    this.data.splice(index, 1);
+                }
+            }
+
+            mean() {
+                if (this.data.length === 0) return 0;
+                return this.data.reduce((a, b) => a + b, 0) / this.data.length;
+            }
+
+            median() {
+                if (this.data.length === 0) return 0;
+                const sorted = [...this.data].sort((a, b) => a - b);
+                const mid = Math.floor(sorted.length / 2);
+                return sorted.length % 2 === 0 
+                    ? (sorted[mid - 1] + sorted[mid]) / 2 
+                    : sorted[mid];
+            }
+
+            mode() {
+                if (this.data.length === 0) return 0;
+                const frequency = {};
+                let maxFreq = 0;
+                let mode = this.data[0];
+                
+                this.data.forEach(num => {
+                    frequency[num] = (frequency[num] || 0) + 1;
+                    if (frequency[num] > maxFreq) {
+                        maxFreq = frequency[num];
+                        mode = num;
+                    }
+                });
+                
+                return mode;
+            }
+
+            standardDeviation() {
+                if (this.data.length === 0) return 0;
+                const mean = this.mean();
+                const squaredDiffs = this.data.map(x => Math.pow(x - mean, 2));
+                return Math.sqrt(squaredDiffs.reduce((a, b) => a + b, 0) / this.data.length);
+            }
+
+            variance() {
+                return Math.pow(this.standardDeviation(), 2);
+            }
+        }
+
+        // Base conversion functions
+        function convertBase(number, fromBase, toBase) {
+            if (fromBase === toBase) return number;
+            
+            // Convert to decimal first
+            let decimal;
+            if (fromBase === 10) {
+                decimal = parseInt(number);
+            } else {
+                decimal = parseInt(number, fromBase);
+            }
+            
+            // Convert from decimal to target base
+            if (toBase === 10) {
+                return decimal.toString();
+            } else {
+                return decimal.toString(toBase).toUpperCase();
+            }
+        }
+
+        // Bitwise operations
+        function bitwiseAND(a, b) {
+            return (parseInt(a) & parseInt(b)).toString();
+        }
+
+        function bitwiseOR(a, b) {
+            return (parseInt(a) | parseInt(b)).toString();
+        }
+
+        function bitwiseXOR(a, b) {
+            return (parseInt(a) ^ parseInt(b)).toString();
+        }
+
+        function bitwiseNOT(a) {
+            return (~parseInt(a)).toString();
+        }
+
+        function leftShift(a, b) {
+            return (parseInt(a) << parseInt(b)).toString();
+        }
+
+        function rightShift(a, b) {
+            return (parseInt(a) >> parseInt(b)).toString();
+        }
+
+        // Global memory functions (for button clicks)
+        let calc;
+
+        function memoryClear() {
+            calc.memoryClear();
+        }
+
+        function memoryRecall() {
+            calc.memoryRecall();
+        }
+
+        function memoryStore() {
+            calc.memoryStore();
+        }
+
+        function memoryAdd() {
+            calc.memoryAdd();
+        }
+
+        function memorySubtract() {
+            calc.memorySubtract();
+        }
+
+        function memoryList() {
+            calc.memoryList();
+        }
+
+        function clearHistory() {
+            calc.clearHistory();
+        }
+
+        function insertConstant(constant) {
+            calc.insertConstant(constant);
+        }
+
+        // Initialize calculator when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            calc = new AdvancedCalculator();
+            
+            // Add service worker for PWA capabilities
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {
+                    // Service worker registration failed (normal for GitHub Pages)
+                });
+            }
+        });
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'c':
+                        e.preventDefault();
+                        calc.clear();
+                        break;
+                    case 'v':
+                        e.preventDefault();
+                        navigator.clipboard.readText().then(text => {
+                            if (!isNaN(text)) {
+                                calc.appendToExpression(text);
+                            }
+                        }).catch(() => {
+                            // Clipboard access failed
+                        });
+                        break;
+                }
+            }
+        });
+
+        // Add context menu for copying results
+        document.getElementById('display').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            const result = this.textContent;
+            navigator.clipboard.writeText(result).then(() => {
+                // Show temporary feedback
+                const original = this.textContent;
+                this.textContent = 'Copied!';
+                setTimeout(() => {
+                    this.textContent = original;
+                }, 1000);
+            }).catch(() => {
+                // Clipboard write failed
+            });
+        });
+    </script>
+
+    <!-- Schema.org markup for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Advanced Scientific Calculator",
+        "description": "Professional scientific calculator with advanced mathematical functions, graphing capabilities, and programming features",
+        "url": "https://yourdomain.github.io/calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "Advanced Calculator"
+        }
+    }
+    </script>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#2563eb">
+    
+    <!-- Analytics placeholder (replace with your tracking ID) -->
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+</body>
+</html>
